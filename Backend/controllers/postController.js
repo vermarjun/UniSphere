@@ -1,39 +1,6 @@
-import { Post } from '../models/posts.model.js' 
-
-// Get Post by ID
-export async function getPostById(req, res) {
-    try {
-        const { id } = req.params;
-
-        const post = await Post.findById(id)
-            .populate('userId', 'name email') // optional: populate user details
-            .lean(); // convert to plain JS object for easy manipulation
-
-        if (!post) {
-            return res.status(404).json({
-                message: "Post not found",
-                success: false
-            });
-        }
-
-        // Optional: include likeCount
-        post.likeCount = post.likes?.length || 0;
-
-        return res.status(200).json({
-            message: post,
-            success: true
-        });
-
-    } catch (error) {
-        return res.status(500).json({
-            message: "Server error. Please try again later.",
-            success: false,
-            error: error.message
-        });
-    }
-}
-
-
+import { Post } from '../models/posts.js';  
+import Notification from '../models/notification.js';
+import { createNotification } from './userController.js';
 
 // Get posts
 export async function fetchPosts(req, res){
@@ -125,24 +92,5 @@ export async function deletePost(req, res){
             success: false,
             error: error.message
         });
-    }
-}
-
-// Search Posts by Keyword in Caption
-export async function searchPosts(req, res) {
-    try {
-        const { q } = req.query;
-        if (!q || q.trim() === "") {
-            return res.status(400).json({ message: "Query parameter 'q' is required.", success: false });
-        }
-        // Case-insensitive, partial match on caption
-        const posts = await Post.find({
-            caption: { $regex: q, $options: "i" }
-        })
-        .select("_id caption media createdAt updatedAt")
-        .limit(10);
-        return res.status(200).json({ posts, success: true });
-    } catch (error) {
-        return res.status(500).json({ message: "Server error. Please try again later.", success: false, error: error.message });
     }
 }

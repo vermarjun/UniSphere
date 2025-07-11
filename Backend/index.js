@@ -48,7 +48,9 @@ app.use('/api/v1/search', searchRoutes);
 app.use('/api/v1', leaderboardRoutes); // Prefix for leaderboard routes
 
 app.use('/api/v1/trending', trendingRoutes);
+
 app.use('/api/v1/market', marketRoutes); // Prefix for market routes
+
 app.use('/api/v1/confession', confessionRoutes); // Prefix for confession routes
 
 // Start the server
