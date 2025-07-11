@@ -1,5 +1,7 @@
 import { Post } from '../model/posts.js';
 import { Event } from '../models/events.model.js';
+import Notification from '../model/notification.js';
+import { createNotification } from './userController.js';
 
 // Adjustable weights
 const LIKE_WEIGHT = 2;

@@ -1,4 +1,6 @@
 import { Event } from '../models/events.model.js';  
+import Notification from '../model/notification.js';
+import { createNotification } from './userController.js';
 
 
 // Get Event by ID
