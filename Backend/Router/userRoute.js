@@ -16,6 +16,7 @@ router.get('/logout', logoutUser);
 
 // Profile update route (with authentication middleware)
 router.post('/profile', authMiddleware, updateProfile);
+
 router.get("/:id",authMiddleware, getUserById);
 
 // Follow and unfollow routes
